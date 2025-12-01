@@ -1,0 +1,7 @@
+.ng-valid.ng-touched {
+  border-color: #198754 !important;
+}
+
+.ng-invalid.ng-touched {
+  border-color: #dc3545 !important;
+}

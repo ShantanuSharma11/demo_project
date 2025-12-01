@@ -1,11 +1,17 @@
-
 <div class="container mt-4">
   <h2 class="text-center mb-3">Submitted Products</h2>
-
-  <button class="btn btn-danger mb-3" (click)="clearAll()" *ngIf="Products.length > 0">
-    Clear All
-  </button>
-
+  <div class="row">
+    <div class="col">
+      <button class="btn btn-danger me-auto  d-flex" (click)="clearAll()" *ngIf="Products.length > 0">
+        Clear All
+      </button>
+    </div>
+    <div class="col">
+      <button class="btn btn-success ms-auto mb-3 d-flex" data-toggle="modal" data-target="#additemmodel">
+        + Add Item
+      </button>
+    </div>
+  </div>
   <table class="table table-bordered table-striped" *ngIf="Products.length > 0">
     <thead class="table-dark">
       <tr>
@@ -25,8 +31,15 @@
         <td>{{ item.description }}</td>
 
         <td>
-          <button class="btn btn-primary btn-sm me-1" (click)="editProduct(item, i)">Edit</button>
-          <button class="btn btn-danger btn-sm" (click)="deleteProduct(i)">Delete</button>
+          <!-- <button class="btn btn-primary btn-sm me-1" (click)="editProduct(item, i)">Edit</button> -->
+          <button class="btn btn-primary btn-sm me-1" data-toggle="modal" data-target="#exampleModal" (click)="editProduct(item, i)">Edit</button>
+          <button class="btn btn-danger btn-sm" data-toggle="modal" data-target="#exampleModal3"
+            (click)="setDeleteIndex(i)">Delete</button>
+
+
+
+          <!-- <button class="btn btn-danger btn-sm" (click)="deleteProduct(i)">Delete</button> -->
+
         </td>
       </tr>
     </tbody>
@@ -34,5 +47,176 @@
 
   <div *ngIf="Products.length === 0" class="text-center text-danger">
     No data found!
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Edit Product</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Your EDIT FORM -->
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" [(ngModel)]="formData.title" name="title">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input type="text" class="form-control" [(ngModel)]="formData.location" name="location">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Price</label>
+            <input type="text" class="form-control" [(ngModel)]="formData.price" name="price">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" [(ngModel)]="formData.description" name="description"></textarea>
+          </div>
+
+          <button class="btn btn-success" (click)="updateProduct()">Update</button>
+        </form>
+
+      </div>
+
+      <div class="modal-footer">
+        <button #editCloseBtn type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="exampleModal3" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Are you sure you want to delete this item</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+
+        <button type="button" class="btn btn-primary" (click)="confirmDelete()" data-dismiss="modal">Delete
+          item</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- add item model -->
+
+<div class="modal fade" id="additemmodel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Add New Task</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Your EDIT FORM -->
+        <form #f="ngForm" (ngSubmit)="onSubmit(f.value)" novalidate>
+
+          <!-- Title -->
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input class="form-control" type="text" name="title" ngModel #title="ngModel" required>
+
+            <div class="valid-feedback" *ngIf="title.valid && title.touched">
+              Looks good!
+            </div>
+
+            <div class="invalid-feedback" *ngIf="title.invalid && title.touched">
+              Title is required
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input class="form-control" type="text" name="location" ngModel #location="ngModel" required>
+
+            <div class="valid-feedback" *ngIf="location.valid && location.touched">
+              Looks good!
+            </div>
+
+            <div class="invalid-feedback" *ngIf="location.invalid && location.touched">
+              Location is required
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div class="mb-3">
+            <label class="form-label">Campground Price</label>
+            <div class="input-group">
+              <span class="input-group-text">$</span>
+
+              <input type="text" class="form-control" name="price" ngModel #price="ngModel" required>
+            </div>
+
+            <div class="valid-feedback" *ngIf="price.valid && price.touched">
+              Looks good!
+            </div>
+
+            <div class="invalid-feedback" *ngIf="price.invalid && price.touched">
+              Price is required
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+
+            <textarea class="form-control" name="description" ngModel #description="ngModel" required>
+        </textarea>
+
+            <div class="valid-feedback" *ngIf="description.valid && description.touched">
+              Looks good!
+            </div>
+
+            <div class="invalid-feedback" *ngIf="description.invalid && description.touched">
+              Description is required
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button class="btn btn-success" type="submit">Add Item</button>
+
+        </form>
+
+      </div>
+
+      <div class="modal-footer">
+       <button #addCloseBtn type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+
+
+      </div>
+
+    </div>
   </div>
 </div>
